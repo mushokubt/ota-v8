@@ -2,6 +2,24 @@ InventoryItem < Item
   $on:
     image-source: /images/ui/item-blessed
 
+  UIWidget
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    phantom: true
+
+    UIWidget
+      id: tier
+      size: 10 9
+      image-source: /images/inventory/tiers-strip
+      image-clip: 0 0 10 9
+      image-size: 10 9
+      anchors.top: parent.top
+      anchors.right: parent.right
+      phantom: true
+      focusable: false
+      visible: false
+      image-smooth: true
+
 HeadSlot < InventoryItem
   id: slot1
   image-source: /images/game/slots/head

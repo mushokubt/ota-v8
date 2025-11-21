@@ -55,6 +55,12 @@ struct UnjustifiedPoints {
     uint8 skullTime;
 };
 
+struct ItemSummary {
+    uint16_t itemId;
+    uint8_t tier;
+    uint32_t amount;
+};
+
 typedef std::tuple<std::string, uint, std::string, int, bool> Vip;
 
 //@bindsingleton g_game

@@ -1374,6 +1374,12 @@ void ProtocolGame::parseOpenNpcTrade(const InputMessagePtr& msg)
         ItemPtr item = Item::create(itemId);
         item->setCountOrSubType(count);
 
+        if (g_game.getFeature(Otc::GameThingUpgradeClassification)) {
+            uint8_t itemTier = 0;
+            itemTier = msg->getU8();
+            item->setTier(itemTier);
+        }
+
         std::string name = msg->getString();
         int weight = msg->getU32();
         int64_t buyPrice = g_game.getFeature(Otc::GameDoubleTradeMoney) ? msg->getU64() : static_cast<int32_t>(msg->getU32());
@@ -1404,7 +1410,14 @@ void ProtocolGame::parsePlayerGoods(const InputMessagePtr& msg)
         else
             amount = msg->getU8();
 
-        goods.push_back(std::make_tuple(Item::create(itemId), amount));
+        ItemPtr item = Item::create(itemId);
+        if (g_game.getFeature(Otc::GameThingUpgradeClassification)) {
+            uint8_t itemTier = 0;
+            itemTier = msg->getU8();
+            item->setTier(itemTier);
+        }
+
+        goods.push_back(std::make_tuple(item, amount));
     }
 
     g_game.processPlayerGoods(money, goods);
@@ -3617,6 +3630,12 @@ ItemPtr ProtocolGame::getItem(const InputMessagePtr& msg, int id, bool hasDescri
 
     if (g_game.getFeature(Otc::GameItemTooltip) && hasDescription) {
         item->setTooltip(msg->getString());
+    }
+
+    if (g_game.getFeature(Otc::GameThingUpgradeClassification)) {
+        if (item->getClassification()) {
+            item->setTier(msg->getU8());
+        }
     }
 
     if (g_game.getFeature(Otc::GameItemCustomAttributes)) {

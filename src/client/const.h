@@ -447,6 +447,7 @@ namespace Otc
         GameSlowerManualWalking = 91,
 
         GameItemTooltip = 93,
+        GameThingUpgradeClassification = 94,
 
         GameBot = 95,
         GameBiggerMapCache = 96,

@@ -349,3 +349,29 @@ bool luavalue_cast(int index, UnjustifiedPoints& unjustifiedPoints)
     }
     return false;
 }
+
+int push_luavalue(const ItemSummary& item)
+{
+    g_lua.createTable(0, 3);
+    g_lua.pushInteger(item.itemId);
+    g_lua.setField("itemId");
+    g_lua.pushInteger(item.tier);
+    g_lua.setField("tier");
+    g_lua.pushInteger(item.amount);
+    g_lua.setField("amount");
+    return 1;
+}
+
+bool luavalue_cast(int index, ItemSummary& item)
+{
+    if(g_lua.isTable(index)) {
+        g_lua.getField("itemId", index);
+        item.itemId = g_lua.popInteger();
+        g_lua.getField("tier", index);
+        item.tier = g_lua.popInteger();
+        g_lua.getField("amount", index);
+        item.amount = g_lua.popInteger();
+        return true;
+    }
+    return false;
+}

@@ -95,6 +95,9 @@ public:
     void setQuickLootFlags(uint32 flags) { m_quickLootFlags = flags; }
     void setShader(const std::string& str) { m_shader = str; }
     void setDurationTime(uint64 value) { m_durationTime = value; }
+    void setTier(const uint8_t tier) { m_tier = tier; }
+    uint8_t getTier() { return m_tier; }
+    bool getClassification() { return m_tier > 0; }
     void setDurationIsPaused(bool value) {
         m_durationIsPaused = value;
         if (m_durationIsPaused) {
@@ -198,6 +201,7 @@ private:
     uint64 m_durationTime;
     ticks_t m_durationTimePaused;
     bool m_durationIsPaused;
+    uint8_t m_tier{ 0 };
 
     stdext::packed_storage<uint16> m_customAttribs;
 };
